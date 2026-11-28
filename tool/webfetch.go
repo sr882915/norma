@@ -58,6 +58,10 @@ type WebFetchConfig struct {
 	// each request: the initial fetch and the direct (no-proxy) retry. It may
 	// replace any header. nil keeps the SDK's behavior byte-for-byte.
 	MutateRequest func(req *http.Request)
+	// DialTLSContext, when set, replaces the transport's TLS dialer. nil keeps
+	// the standard library handshake. A custom dialer bypasses proxy CONNECT,
+	// so callers must leave it nil whenever a proxy is configured.
+	DialTLSContext func(ctx context.Context, network, addr string) (net.Conn, error)
 }
 
 // NewWebFetch builds the WebFetch tool: fetches a URL over HTTP(S) and returns
@@ -98,6 +102,15 @@ const maxFetchBytes = 2 << 20 // 2 MiB
 func newFetchClient(cfg WebFetchConfig) *http.Client {
 	if cfg.Proxy == "" && !cfg.InsecureTLS && cfg.CACert == "" {
 		if cfg.DialContext == nil {
+			if cfg.DialTLSContext != nil {
+				tr := &http.Transport{}
+				if base, ok := http.DefaultTransport.(*http.Transport); ok {
+					tr = base.Clone()
+				}
+				tr.DialTLSContext = cfg.DialTLSContext
+				tr.ForceAttemptHTTP2 = false
+				return &http.Client{Transport: tr, CheckRedirect: cfg.CheckRedirect}
+			}
 			return &http.Client{CheckRedirect: cfg.CheckRedirect}
 		}
 		// Dialer only: clone http.DefaultTransport so ProxyFromEnvironment, its
@@ -138,6 +151,7 @@ func newFetchClient(cfg WebFetchConfig) *http.Client {
 			}
 		}
 	}
+	tr.DialTLSContext = cfg.DialTLSContext
 	return &http.Client{Transport: tr, CheckRedirect: cfg.CheckRedirect}
 }
 
@@ -148,7 +162,8 @@ func newDirectClient(cfg WebFetchConfig) *http.Client {
 	if cfg.Proxy == "" || cfg.DisableDirectRetry {
 		return nil
 	}
-	return newFetchClient(WebFetchConfig{InsecureTLS: cfg.InsecureTLS, CheckRedirect: cfg.CheckRedirect, DialContext: cfg.DialContext})
+	return newFetchClient(WebFetchConfig{InsecureTLS: cfg.InsecureTLS, CheckRedirect: cfg.CheckRedirect,
+		DialContext: cfg.DialContext, MutateRequest: cfg.MutateRequest, DialTLSContext: cfg.DialTLSContext})
 }
 
 // proxyLikelyErr reports whether a fetch error is the kind a recording/MITM proxy

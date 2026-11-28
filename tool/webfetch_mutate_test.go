@@ -3,6 +3,7 @@ package tool
 import (
 	"context"
 	"encoding/json"
+	"net"
 	"net/http"
 	"net/http/httptest"
 	"testing"
@@ -46,5 +47,27 @@ func TestWebFetchDefaultUAUnchanged(t *testing.T) {
 	}
 	if gotUA != "norma/0.4" {
 		t.Fatalf("User-Agent = %q, want norma/0.4", gotUA)
+	}
+}
+
+func TestWebFetchDialTLSContextHook(t *testing.T) {
+	srv := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		_, _ = w.Write([]byte("ok"))
+	}))
+	defer srv.Close()
+	called := false
+	tool := NewWebFetch(WebFetchConfig{
+		InsecureTLS: true,
+		DialTLSContext: func(ctx context.Context, network, addr string) (net.Conn, error) {
+			called = true
+			return (&net.Dialer{}).DialContext(ctx, network, addr)
+		},
+	})
+	_, err := tool.Call(context.Background(), json.RawMessage(`{"url":"`+srv.URL+`/"}`), nil)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !called {
+		t.Fatal("DialTLSContext was not used")
 	}
 }
