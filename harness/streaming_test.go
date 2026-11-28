@@ -8,9 +8,9 @@ import (
 	"testing"
 	"time"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/permission"
-	"github.com/sr882915/norma/tool"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/permission"
+	"github.com/Autumn-27/norma/tool"
 )
 
 // TestStreamingToolExecutionOverlapsStream proves FR-01.4: a read-only,

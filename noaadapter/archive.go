@@ -6,7 +6,7 @@ import (
 	"path/filepath"
 	"sync"
 
-	"github.com/sr882915/norma/noa"
+	"github.com/Autumn-27/norma/noa"
 )
 
 // fileArchiver writes archives under <root>/tier<N>/.

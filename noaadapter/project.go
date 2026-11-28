@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"strings"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/noa"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/noa"
 )
 
 // origin records where a projected core came from, so reassembly can put it

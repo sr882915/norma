@@ -9,8 +9,8 @@ import (
 	"sync"
 	"testing"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/noa"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/noa"
 )
 
 // buildWorkingSession runs a cooperative session far enough to have real blocks,

@@ -5,7 +5,7 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/sr882915/norma/llm"
+	"github.com/Autumn-27/norma/llm"
 )
 
 // The three harness-facing methods are the whole public surface between noa and

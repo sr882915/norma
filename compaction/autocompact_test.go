@@ -7,7 +7,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sr882915/norma/llm"
+	"github.com/Autumn-27/norma/llm"
 )
 
 // recSummarizer records calls and the messages it was handed.

@@ -3,8 +3,8 @@ package harness
 import (
 	"sync"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/tool"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/tool"
 )
 
 // streamExec is the streaming tool executor: tool_use blocks are registered as

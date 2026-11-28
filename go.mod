@@ -1,4 +1,4 @@
-module github.com/sr882915/norma
+module github.com/Autumn-27/norma
 
 go 1.26.3
 

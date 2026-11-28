@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sr882915/norma/permission"
+	"github.com/Autumn-27/norma/permission"
 )
 
 // catastrophicBash matches a small set of irreversibly destructive commands

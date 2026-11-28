@@ -5,9 +5,9 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sr882915/norma/noa"
-	"github.com/sr882915/norma/permission"
-	"github.com/sr882915/norma/tool"
+	"github.com/Autumn-27/norma/noa"
+	"github.com/Autumn-27/norma/permission"
+	"github.com/Autumn-27/norma/tool"
 )
 
 // harness.execOne validates a call against the tool's InputSchema before

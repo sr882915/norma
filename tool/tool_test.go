@@ -8,7 +8,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sr882915/norma/permission"
+	"github.com/Autumn-27/norma/permission"
 )
 
 func run(t *testing.T, tl CoreTool, dir string, in any) Result {

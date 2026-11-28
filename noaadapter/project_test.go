@@ -5,8 +5,8 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/noa"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/noa"
 )
 
 func userText(s string) llm.Message {

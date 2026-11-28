@@ -4,7 +4,7 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/sr882915/norma/llm"
+	"github.com/Autumn-27/norma/llm"
 )
 
 // raw builds a Compactor with the given cfg WITHOUT New's defaulting, so tests

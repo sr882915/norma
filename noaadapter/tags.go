@@ -5,8 +5,8 @@ import (
 	"regexp"
 	"strings"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/noa"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/noa"
 )
 
 // The ref tag tells the model how to address a message when compressing.

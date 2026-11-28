@@ -11,7 +11,7 @@ import (
 	"strings"
 	"time"
 
-	"github.com/sr882915/norma/permission"
+	"github.com/Autumn-27/norma/permission"
 	"golang.org/x/net/html"
 )
 

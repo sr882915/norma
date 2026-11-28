@@ -9,8 +9,8 @@ import (
 	"context"
 	"encoding/json"
 
-	"github.com/sr882915/norma/llm"
-	"github.com/sr882915/norma/permission"
+	"github.com/Autumn-27/norma/llm"
+	"github.com/Autumn-27/norma/permission"
 )
 
 // ProgressInfo is an incremental progress update emitted during a long tool run.
